@@ -12,7 +12,10 @@ function portfolioLinks(root){
 }
 portfolioLinks(document);
 
-// [V3 category, first trial] — separate from the optional MakeCode material.
+const tmLink = '<a class="tm-link" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a>';
+const linkTool = text => text.replace('Teachable Machine', tmLink);
+
+// [V3 category, first trial]
 const trials = {
  radioRx:['無線・受信','相手とグループとデータの種類を合わせ、数値42を受信したらハートを表示。送信側にも端末と基板が必要です。'],
  radioTx:['無線・送信','PCと基板を2組用意。両方で同じグループを設定して数値42を送ろう。相手の受信表示で確認。'],
@@ -26,7 +29,7 @@ const trials = {
  compass:['方角・磁力','方角を表示して本体を回そう。磁石を離して試そう。'],
  pir:['デジタル入力','動いたときにピンがハイになるか確かめよう。静止した人を検出し続けるとは限りません。'],
  soil:['アナログ入力','乾いた土と湿った土でアナログレベル（約0〜100）を測ろう。含水率とは違うよ。'],
- distance:['距離取得は未確認','SonarはMakeCode用。V3でcmを得る手順とEchoの電圧対策を先生に確認。まず仮の距離で試そう。'],
+ distance:['距離取得は未確認','V3でcmを得る手順とEchoの電圧対策を先生に確認。まず仮の距離で試そう。'],
  scale:['重量センサ','Mini ScalesをGrove ShieldのI2Cへ。接続を確認し、空の容器を置いて「今の重さを0 gにする」を1回。未接続と0 gを区別しよう。'],
  led:['5×5パターン','45種類のアイコンから月を選び、表示してから消してみよう。'],
  speaker:['基板音楽','音量を下げ、120 BPMでドレミを各半拍ずつ「終わるまで」で再生。'],
@@ -35,7 +38,7 @@ const trials = {
  pump:['デジタル出力','対応モジュールを使い、端子への直結はしません。電源・停止時間・再始動条件を先生と確認。まずLEDで代用しよう。'],
  'ai-image':['TM2Scratch','カメラを許可し、画像モデルのClass名を確かめよう。'],
  'ai-sound':['TM2Scratch','端末のマイクを許可し、音声モデルのClass名を確かめよう。'],
- 'ai-pose':['ポーズ分類は未確認','PoseNet2Scratchで座標を測る方法と、学習したポーズの分類は別のしくみです。']
+ 'ai-pose':['PoseNet2Scratch','カメラを許可し、手首と肩の座標を比べよう。学習済みのポーズ分類モデルは使いません。']
 };
 const grid = document.querySelector('#device-grid');
 const search = document.querySelector('#device-search');
@@ -69,7 +72,7 @@ const SENSOR_CONDITIONS = {
   radioRx:['数値を受け取ったら','文字列を受け取ったら'],
   'ai-image':['猫を認識したら','決めた物を認識したら'],
   'ai-sound':['拍手を認識したら','決めた音を認識したら'],
-  'ai-pose':['手を上げたポーズを認識したら','決めたポーズを認識したら']
+  'ai-pose':['手首が肩より上なら','手首が肩より下なら']
 };
 
 const matchesFilter = (device, filter) => ({
@@ -77,7 +80,7 @@ const matchesFilter = (device, filter) => ({
   'built-in': device.builtIn, direct: device.connection.includes('直接'), grove: device.connection.includes('Grove'),
   'shield-no': !device.shield, 'shield-yes': device.shield,
   'extension-no': device.category !== 'ai' && device.id !== 'distance',
-  'extension-yes': ['ai-image','ai-sound'].includes(device.id)
+  'extension-yes': device.category === 'ai'
 }[filter]);
 
 function renderFilters() {
@@ -108,13 +111,13 @@ const microbitDiagram = focus => {
 
 function renderDevices() {
   const term = search.value.trim().toLowerCase();
-  const visible = DEVICES.filter(d => matchesFilter(d, activeFilter) && `${d.name} ${d.description} ${d.targets} ${trials[d.id].join(' ')} ${d.ideas.join(' ')}`.toLowerCase().includes(term));
+  const visible = DEVICES.filter(d => matchesFilter(d, activeFilter) && `${d.name} ${d.description} ${d.connection} ${d.targets} ${trials[d.id].join(' ')} ${d.ideas.join(' ')}`.toLowerCase().includes(term));
   count.textContent = `${visible.length}個のデバイス`;
   empty.hidden = visible.length > 0;
   grid.innerHTML = visible.map(d => `<article class="device-card">
     <div class="device-visual ${d.category} ${FEATURE_FOCUS[d.id] ? 'feature-map' : ''}">${d.builtIn ? microbitDiagram(d.id) : d.image ? `<img src="${d.image}" alt="${deviceImageAlt(d)}">` : `<span aria-hidden="true">${d.icon}</span>`}<small>${d.builtIn ? '本体のどこにあるか分かる模式図' : deviceImageNote(d)}</small></div>
     <div class="device-body"><div class="badges">${cardBadges(d)}</div><h3>${d.name}</h3><p>${d.description}</p>
-    <ul class="card-facts"><li><span>接続</span><b>${d.connection}</b></li>${d.ports.length ? `<li><span>おすすめ</span><b>${d.ports.join(' + ')}</b></li>` : ''}<li><span>V3</span><b>${trials[d.id][0]}</b></li></ul>
+    <ul class="card-facts"><li><span>接続</span><b>${linkTool(d.connection)}</b></li>${d.ports.length ? `<li><span>おすすめ</span><b>${d.ports.join(' + ')}</b></li>` : ''}<li><span>V3</span><b>${trials[d.id][0]}</b></li></ul>
     <button type="button" class="detail-button" data-device="${d.id}">詳しく見る</button></div></article>`).join('');
 }
 
@@ -131,12 +134,12 @@ function openDevice(id) {
   const focus = FEATURE_FOCUS[d.id];
   const focusMarker = focus ? `<span class="feature-marker" style="--focus-x:${focus.x}%;--focus-y:${focus.y}%"><b></b><em>${focus.label}</em></span>` : '';
   dialogContent.innerHTML = `<div class="detail-hero"><div class="detail-visual ${d.category} ${focus ? 'feature-map' : ''}">${d.builtIn ? microbitDiagram(d.id) : d.image ? `<img src="${d.image}" alt="${d.generatedImage ? deviceImageAlt(d) : `${d.name}の実物写真`}">` : `<span aria-hidden="true">${d.icon}</span>`}<small>${d.builtIn ? '黄色く光る部分が、この機能の場所です（オリジナル模式図）' : d.generatedImage ? '実物の特徴を保った実写風AIイラスト' : d.image ? '実物写真' : '画像準備中'}</small></div><div><div class="badges">${cardBadges(d)}</div><h2 id="dialog-title">${d.name}</h2><p>${d.description}</p>${d.builtIn ? `<div class="built-in-insight"><b>${id.startsWith('radio')?'受信・送信には相手が必要です':'✅ 外部デバイスはいりません'}</b><span>${d.builtInNote || 'この機能はmicro:bit本体に内蔵されています。'}</span></div>` : ''}</div></div>
-    <div class="detail-grid"><section><h3>何ができる？</h3><p>${d.description}。${d.ideas.map(x => `「${x}」`).join('、')}などに使えます。</p></section><section><h3>必要なもの</h3><div class="parts-visual">${d.parts.map((p,i) => `${i ? '<b>＋</b>' : ''}<span><i>${p.includes('micro:bit') ? '🧠' : p.includes('Shield') ? '🔌' : d.icon}</i>${p}</span>`).join('')}</div></section>
+    <div class="detail-grid"><section><h3>何ができる？</h3><p>${d.description}。${d.ideas.map(x => `「${x}」`).join('、')}などに使えます。</p></section><section><h3>必要なもの</h3><div class="parts-visual">${d.parts.map((p,i) => `${i ? '<b>＋</b>' : ''}<span><i>${p.includes('micro:bit') ? '🧠' : p.includes('Shield') ? '🔌' : d.icon}</i>${linkTool(p)}</span>`).join('')}</div></section>
     <section><h3>Shieldは？</h3><p class="big-answer">${d.shield ? '🔌 必要' : '✅ 不要'}</p><p>${d.category==='ai' ? 'AIの判定は端末側で行います。' : d.shield ? 'Grove Shieldをmicro:bitに取り付けてから使います。' : d.builtIn ? 'micro:bitの中に入っているので、そのまま使えます。' : 'micro:bit側へ直接つなぎます。'}</p></section><section><h3>どこにつなぐ？</h3>${portGraphic(d)}</section>
     <section class="first-test"><h3>V3 ｜ ${trials[id][0]}</h3><p>${trials[id][1]}</p><a href="https://playa2021git.github.io/block2script-v3/" target="_blank" rel="noopener">Block2Script V3 を開く ↗</a></section>
-    ${d.category==='ai'||!d.block?'':`<section><details><summary>参考・MakeCodeで作る場合</summary><p>${d.path||''}</p><p>${d.block}</p><p>拡張機能　${d.extension||'不要'}</p>${d.extensionUrl ? `<a href="${d.extensionUrl}" target="_blank" rel="noreferrer">拡張機能のページ</a>` : ''}${d.blockImage ? `<img src="${d.blockImage}" alt="MakeCodeの${d.block}" style="max-width:100%">` : ''}</details></section>`}
     <section><h3>💡 こんなの作れるかも！</h3><ul class="idea-list">${d.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></section></div>
-    <p class="source-link">製品情報：<a href="${d.source}" target="_blank" rel="noreferrer">公式・商品ページを開く</a>${d.generatedImage ? '<br>画像は実物の形状・端子数・基板色を参考に制作した実写風AIイラストです。' : ''}</p>`;
+    <p class="source-link">${d.category==='ai' ? '<a href="#ai" class="ai-help">AIの使い方を見る</a>' : `製品情報：<a href="${d.source}" target="_blank" rel="noreferrer">公式・商品ページを開く</a>`}${d.generatedImage ? '<br>画像は実物の形状・端子数・基板色を参考に制作した実写風AIイラストです。' : ''}</p>`;
+  dialogContent.querySelector('.ai-help')?.addEventListener('click', () => dialog.close());
   portfolioLinks(dialogContent);
   dialog.showModal(); document.body.classList.add('modal-open');
 }
@@ -185,12 +188,12 @@ function syncSecondSensorChoices() {
 function updateBuilder() {
   const s = DEVICES.find(d => d.id === sensorSelect.value), s2 = sensor2Select.value ? DEVICES.find(d => d.id === sensor2Select.value) : null, a = DEVICES.find(d => d.id === actuatorSelect.value), condition = conditionSelect.value;
   const sensorNames = s2 ? `${s.name}<small>＋ ${s2.name}</small>` : s.name;
-  document.querySelector('#result-flow').innerHTML = `<div><b>S</b><span>${s.icon}${s2 ? s2.icon : ''}</span><strong>${sensorNames}</strong></div><i>→</i><div><b>C</b><span>🧠</span><strong>micro:bit<small>${condition}</small></strong></div><i>→</i><div><b>A</b><span>${a.icon}</span><strong>${a.name}</strong></div>`;
+  document.querySelector('#result-flow').innerHTML = `<div><b>S</b><span>${s.icon}${s2 ? s2.icon : ''}</span><strong>${sensorNames}</strong></div><i>→</i><div><b>C</b><span>🧠</span><strong>Block2Script V3<small>${condition}</small></strong></div><i>→</i><div><b>A</b><span>${a.icon}</span><strong>${a.name}</strong></div>`;
   const knownTitles = {'soil:pump':'自動水やり装置が作れそう！','pir:servo':'人が来ると開くドアが作れそう！','distance:servo':'近づくと開くドアが作れそう！'};
   const catWater = [s,s2].filter(Boolean).some(x=>x.id==='ai-image') && [s,s2].filter(Boolean).some(x=>x.id==='scale') && a.id==='pump';
   document.querySelector('#idea-title').textContent = catWater ? '猫が来て、水皿が空なら水を入れる仕組みが作れそう！' : knownTitles[`${s.id}:${a.id}`] || `${s.description.replace('調べる','調べて')}、${a.description.replace('知らせる','知らせる')}仕組みが作れそう！`;
   const parts = [...new Set(['micro:bit V2','PC・データ用USB',...s.parts.filter(x=>x!=='micro:bit'),...(s2 ? s2.parts.filter(x=>x!=='micro:bit') : []),...a.parts.filter(x=>x!=='micro:bit')])];
-  document.querySelector('#parts-list').innerHTML = parts.map(x=>`<li>✓ ${x}</li>`).join('');
+  document.querySelector('#parts-list').innerHTML = parts.map(x=>`<li>✓ ${linkTool(x)}</li>`).join('');
   const chosen=[s,s2,a].filter(Boolean);
   const maker=new URL('https://playa2021git.github.io/block2script-prompt-builder/');
   if(fromPortfolio)maker.searchParams.set('via','lab');
