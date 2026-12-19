@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="野田中学校 技術科『再発明』のためのデバイスガイド。センサ、micro:bit、アクチュエータのつなぎ方とMakeCodeの使い方を学べます。">
+  <meta name="description" content="野田中学校 技術科『再発明』のためのデバイスガイド。センサ、micro:bit、アクチュエータのつなぎ方とBlock2Script V3の使い方を学べます。">
   <meta name="theme-color" content="#155eef">
   <title>再発明デバイスガイド｜野田中学校</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23155eef'/%3E%3Cpath d='M15 35h10l5-14 7 25 5-11h8' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=photo-fix-20261030">
+  <link rel="stylesheet" href="css/style.css?v=v3lab1">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へスキップ</a>
@@ -15,14 +15,14 @@
     <a class="brand" href="#top" aria-label="再発明デバイスガイド トップへ"><span class="brand-mark">R</span><span>再発明<br><small>DEVICE GUIDE</small></span></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">メニュー</button>
     <nav id="main-nav" aria-label="メインメニュー">
-      <a href="#top">🏠 はじめに</a><a href="#devices" data-filter-link="sensor">👀 S センサ</a><a href="#computer">🧠 C コンピュータ</a><a href="#devices" data-filter-link="actuator">⚙️ A 動かす</a><a href="#connect">🔌 つなぎ方</a><a href="#makecode">🧩 MakeCode</a><a href="#ai">🤖 AI</a><a class="nav-accent" href="#combine">💡 組み合わせる</a>
+      <a href="#top">🏠 はじめに</a><a href="#devices" data-filter-link="sensor">👀 S センサ</a><a href="#computer">🧠 C コンピュータ</a><a href="#devices" data-filter-link="actuator">⚙️ A 動かす</a><a href="#connect">🔌 つなぎ方</a><a href="#makecode">🧩 V3</a><a href="#ai">🤖 AI</a><a class="nav-accent" href="#combine">💡 組み合わせる</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">野田中学校 3年 技術科</p>
+        <p class="eyebrow">野田中学校 3年 技術科 · Block2Script V3</p>
         <h1>アイデアを、<br><em>技術の力で再発明</em>しよう。</h1>
         <p class="hero-lead">これまで学んだ知識をすべて組み合わせ、<br>世の中で役立つアイデアを形にしよう。</p>
         <a class="primary-button" href="#devices">再発明の材料を探す</a>
@@ -65,15 +65,23 @@
     <section class="connect-section section-shell" id="connect" aria-labelledby="connect-title">
       <div class="section-heading"><p class="kicker">CONNECT</p><h2 id="connect-title">つなぎ方の3つのルール</h2></div>
       <div class="rule-grid">
-        <article><span class="rule-number">01</span><h3>1個ならP0から</h3><p>外付け機器を1個だけ使うときは、基本的にP0から使います。</p><div class="port-demo"><b>P0</b><span>人感センサ</span></div></article>
+        <article><span class="rule-number">01</span><h3>直接接続はP0から</h3><p>信号線が1本ならP0が候補です。Grove機器はShieldの表示を確認。</p><div class="port-demo"><b>P0</b><span>人感センサ</span></div></article>
         <article><span class="rule-number">02</span><h3>同じポートは使わない</h3><p>複数の機器は、P0・P1・P2の空いている場所へ分けます。</p><div class="port-demo"><b>P0</b><span>人感</span><b>P1</b><span>サーボ</span></div></article>
-        <article class="important-rule"><span class="rule-number">03</span><h3>線とプログラムをそろえる</h3><p>線をP1へつないだら、MakeCodeのブロックもP1へ変えます。</p><div class="match-demo"><span>🔌 P1</span><b>=</b><span>🧩 P1</span></div></article>
+        <article class="important-rule"><span class="rule-number">03</span><h3>線とプログラムをそろえる</h3><p>線をP1へつないだら、プログラムのブロックもP1へ変えます。</p><div class="match-demo"><span>🔌 P1</span><b>=</b><span>🧩 P1</span></div></article>
       </div>
-      <div class="callout"><span>📣</span><div><strong>線をつないだ場所と、MakeCodeのポート番号をそろえよう！</strong><p>ここが違うと、正しいプログラムでも動きません。</p></div></div>
+      <div class="callout"><span>📣</span><div><strong>線をつないだ場所と、プログラムのポート番号をそろえよう！</strong><p>ここが違うと、正しいプログラムでも動きません。</p></div></div>
       <div class="shield-note"><figure class="shield-visual"><img src="assets/devices/grove-shield-ai.png" alt="micro:bit用Grove Shieldの実物形状を参考にした実写風AIイラスト"><figcaption>micro:bit用 Grove Shield<span>実写風AIイラスト</span></figcaption></figure><div><p class="kicker">GROVE SHIELDって何？</p><h3>端子を増やして、Grove部品を簡単につなぐ道具</h3><div class="shield-benefits"><p><b>➕ つなげる端子が増える</b><span>複数のセンサやアクチュエータを使いやすくなります。</span></p><p><b>🔌 Grove形状なら挿すだけ</b><span>同じ形のコネクタなので、向きを確かめてケーブルを挿せます。</span></p></div><p class="shield-tip">カードに「🔌 Shield必要」とあったら、micro:bitにGrove Shieldを取り付けよう。</p></div></div>
     </section>
 
-    <section class="makecode-section" id="makecode">
+    <section id="makecode" class="v3-zone"><div class="section-shell">
+<p class="kicker">BLOCK2SCRIPT V3</p><h2>選んだ部品を、動かそう。</h2>
+<p>micro:bit V2 に共通HEX 1.0.3を準備。Chromeで「USB 設定」からつなぎ、実行中もUSBを抜かないでね。Bluetoothのペアリングは不要です。</p>
+<div class="v3-grid">
+<article><b>01　重さを測る</b><p>Mini ScalesをGrove ShieldのI2Cへ。「重量センサ」で接続を確認し、空の容器で一度だけ0 gに。</p></article>
+<article><b>02　光と音で伝える</b><p>月や星など45種のアイコンと「基板音楽」を使おう。120 BPMの半拍は0.25秒。外付けLEDは抵抗と配線を確認し、端子の出力を0〜100％で調整。</p></article>
+<article><b>03　無線でつなぐ</b><p>PCと基板を2組用意し、同じグループに設定。送信側で数値を送り、受信側で数値を受け取ったらハートを表示してみよう。</p></article>
+</div><div class="v3-links"><a href="https://playa2021git.github.io/reinvent-manual/#usb">接続手順を見る</a><a href="https://playa2021git.github.io/block2script-prompt-builder/">指示文を作る ↗</a><a href="https://playa2021git.github.io/block2script-v3/">V3を開く ↗</a></div></div></section>
+<details class="other-tools"><summary>別の環境で作る場合　MakeCodeのブロックと拡張機能</summary><section class="makecode-section">
       <div class="section-shell"><div class="section-heading"><p class="kicker">MAKECODE FIRST GUIDE</p><h2>ブロックは「名前」で見つけよう</h2><p>色だけでなく、カテゴリーとブロック名まで確認します。</p></div>
         <div class="code-guide-grid">
           <article><span class="operation analog">細かく変わる数字</span><h3>アナログ入力</h3><p>土の湿り具合などを数字で読みます。</p><div class="block-path"><small>高度なブロック → 入出力端子</small><strong>アナログ値を読み取る P0</strong></div></article>
@@ -85,7 +93,7 @@
       </div>
     </section>
 
-    <section class="combine-section section-shell" id="combine" aria-labelledby="combine-title">
+    </details><section class="combine-section section-shell" id="combine" aria-labelledby="combine-title">
       <div class="section-heading centered"><p class="kicker">IDEA BUILDER</p><h2 id="combine-title">3つを選んで、作品を組み立てよう</h2><p>選ぶと、必要な部品とポートの使い方が自動で分かります。</p></div>
       <div class="builder-grid">
         <div class="builder-controls">
@@ -97,7 +105,7 @@
         <div class="builder-result" aria-live="polite">
           <p class="result-label">できあがる仕組み</p><div class="result-flow" id="result-flow"></div><h3 id="idea-title"></h3>
           <div class="result-columns"><div><h4>🧰 必要なもの</h4><ul class="check-list" id="parts-list"></ul></div><div><h4>🔌 ポートプラン</h4><div class="port-plan" id="port-plan"></div></div></div>
-          <div class="builder-warning" id="builder-warning" hidden></div>
+          <p id="tips"></p><a id="to-maker" href="https://playa2021git.github.io/block2script-prompt-builder/" target="_blank" rel="noopener">選んだ部品をプロンプトメーカーへ ↗</a><div class="builder-warning" id="builder-warning" hidden></div>
         </div>
       </div>
     </section>
@@ -105,12 +113,13 @@
     <section class="ai-section" id="ai">
       <div class="section-shell"><div class="section-heading"><p class="kicker light">AI + REAL WORLD</p><h2>AIの「見つけた！」を、実物の動きへ</h2><p>Teachable Machineで画像・音・ポーズを覚えさせ、micro:bitや部品へつなげます。</p></div>
         <div class="ai-types"><article><img src="assets/devices/ai-image-learning.png" alt="カメラの前で赤いボトルと青いカップを見せて画像認識AIに学習させる生徒"><h3>📷 画像認識</h3><p>猫、人、ペットボトル、水皿など</p></article><article><img src="assets/devices/ai-sound-learning.png" alt="マイクに向かって拍手し、音認識AIに学習させる生徒"><h3>🎤 音認識</h3><p>拍手、声、特定の音など</p></article><article><img src="assets/devices/ai-pose-learning.png" alt="カメラの前で手を上げ、ポーズ認識AIに学習させる生徒"><h3>🧍 ポーズ認識</h3><p>手を上げる、立つ、しゃがむなど</p></article></div>
-        <div class="ai-before"><strong>どちらのルートも、ここまでは同じ</strong><ol><li>Teachable Machineでクラス名を「猫」「人」など、あとでプログラムに書きやすい名前に変える。</li><li>画像・音・ポーズの例を集めて「モデルをトレーニング」し、プレビューで判定を確かめる。</li><li>「モデルをエクスポート」→「モデルをアップロード」→「共有可能なリンクをコピー」でモデルURLを取得する。</li></ol></div>
+        <div class="v3-ai"><h3>V3で画像や音を使う</h3><p>画像・音は「TM2Scratch」を追加。モデルURLとClass名を正確に入力し、カメラやマイクを許可しよう。分類結果を確かめてから、USB接続した基板で表示を試そう。ポーズ分類モデルの直接利用は未確認。PoseNet2Scratchは体の位置を調べる機能です。</p></div>
+<details class="other-tools"><summary>別の環境で作る場合　Stretch3・MakeCode（基板の書き換えは先生に確認）</summary><div class="ai-before"><strong>どちらのルートも、ここまでは同じ</strong><ol><li>Teachable Machineでクラス名を「猫」「人」など、あとでプログラムに書きやすい名前に変える。</li><li>画像・音・ポーズの例を集めて「モデルをトレーニング」し、プレビューで判定を確かめる。</li><li>「モデルをエクスポート」→「モデルをアップロード」→「共有可能なリンクをコピー」でモデルURLを取得する。</li></ol></div>
         <div class="route-grid detailed-routes">
           <article><small>ルート A</small><h3>Stretch3 ＋ micro:bit More</h3><p class="route-summary">Scratch風のブロックで、AIの判定とmicro:bitの動きを一つの作品にします。</p><ol class="route-steps"><li><b>専用プログラムを先に書き込む</b><span>micro:bit MoreはStretch3の拡張機能です。使う前に<a href="https://microbit-more.github.io/" target="_blank" rel="noreferrer">micro:bit More公式ページ</a>の「micro:bit program」をダウンロードし、USB接続したmicro:bitの「MICROBIT」ドライブへコピーします。別のプログラムを書き込むと消えるため、その場合はもう一度書き込みます。</span></li><li><b>2つの拡張機能を追加する</b><span><a href="https://stretch3.github.io/" target="_blank" rel="noreferrer">Stretch3</a>をChromeで開き、左下の「拡張機能を追加」から、画像・音なら「TM2Scratch」、ポーズなら「TMPose2Scratch」を追加します。続けて「micro:bit More」も追加します。</span></li><li><b>micro:bitを接続する</b><span>micro:bit Moreの接続ボタンから本体を選びます。Web Bluetoothが使えない環境ではScratch Linkが必要です。接続できないときは、電源・Bluetooth・Scratch Linkを確認します。</span></li><li><b>モデルURLを読み込む</b><span>TM2Scratchの「画像分類モデルURL」または「音声分類モデルURL」ブロックに、Teachable MachineでコピーしたURLを貼ります。</span></li><li><b>判定したクラスで動かす</b><span>「画像ラベル［猫］を受け取ったとき」など、Teachable Machineで付けたクラス名を選び、その下にmicro:bit MoreのLED・音・端子出力などのブロックをつなぎます。</span></li></ol></article>
           <article><small>ルート B</small><h3>Make: AI Robots ＋ MakeCode</h3><p class="route-summary">AIが見つけたクラス名をUSBシリアル通信でmicro:bitへ送り、MakeCode側で動きを決めます。</p><ol class="route-steps"><li><b>Class名を先に決める</b><span>Teachable Machineの「Class 1」などを「猫」「人」「ペットボトル」のように変更します。この文字列をMakeCodeでも使うため、スペース・大文字小文字・全角半角を含めて完全に同じ名前にします。</span></li><li><b>受信するMakeCodeプログラムを作る</b><span>最初に「シリアル通信の接続先をUSBにする」を置き、「改行を受信したとき」に受信文字列を変数へ保存します。「もし 受信文字列＝猫 なら」のように、Teachable Machineのクラス名を条件の中へそのまま書き、LED・サーボ・ポンプなどの動作を続けます。</span></li><li><b>micro:bitへ書き込む</b><span>MakeCodeのプログラムをmicro:bitへダウンロードします。書き込み後はMakeCodeの接続を解除するかタブを閉じ、同じmicro:bitをMake: AI Robots側から使えるようにします。</span></li><li><b>サイトと機器を接続する</b><span><a href="https://makeairobots.com/" target="_blank" rel="noreferrer">Make: AI Robots</a>の「Connect your micro:bit to your AI」を開き、USB接続したmicro:bitのシリアルポートを選びます。次にモデルURLを貼り、使用するカメラまたはマイクを許可します。</span></li><li><b>クラス名が届くか試す</b><span>カメラに対象を映すと、判定されたクラス名がmicro:bitへ送られます。動かないときは、①Class名の完全一致、②micro:bitがMakeCodeから切断済み、③カメラがTeachable Machineなど別タブで使用中でない、の順に確認します。</span></li></ol><p class="class-example"><b>例</b><code>もし 受信文字列 = "猫" なら → サーボを90°にする</code><span>この「猫」がTeachable Machineで付けたClass名です。</span></p></article>
         </div>
-        <p class="ai-note">Stretch3だけでもAI作品は作れます。ただし今回の再発明では、できるだけmicro:bitやセンサ、モータなど実物の装置も動かしてみましょう。</p>
+        </details>
       </div>
     </section>
   </main>
@@ -118,6 +127,6 @@
   <footer><div><strong>再発明デバイスガイド</strong><p>金沢市立野田中学校 技術科</p></div><a href="#top">ページの上へ ↑</a></footer>
 
   <dialog id="device-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="閉じる">×</button><div id="dialog-content"></div></dialog>
-  <script src="js/devices.js?v=photo-fix-20261030"></script><script src="js/app.js?v=photo-fix-20261030"></script>
+  <script src="js/devices.js?v=v3lab1"></script><script src="js/app.js?v=v3lab1"></script>
 </body>
 </html>
