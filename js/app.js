@@ -1,3 +1,17 @@
+// Only visitors entering from the public portfolio use the portable AI instructions.
+const fromPortfolio = new URLSearchParams(location.search).get('via') === 'lab';
+function portfolioLinks(root){
+  if(!fromPortfolio)return;
+  for(const link of root.querySelectorAll('a[href^="https://playa2021git.github.io/"]')){
+    const url = new URL(link.href);
+    if(['/reinvent-device-guide/','/block2script-prompt-builder/','/reinvent-manual/'].includes(url.pathname)){
+      url.searchParams.set('via','lab');
+      link.href=url.href;
+    }
+  }
+}
+portfolioLinks(document);
+
 // [V3 category, first trial] — separate from the optional MakeCode material.
 const trials = {
  radioRx:['無線・受信','相手とグループとデータの種類を合わせ、数値42を受信したらハートを表示。送信側にも端末と基板が必要です。'],
@@ -123,6 +137,7 @@ function openDevice(id) {
     ${d.category==='ai'||!d.block?'':`<section><details><summary>参考・MakeCodeで作る場合</summary><p>${d.path||''}</p><p>${d.block}</p><p>拡張機能　${d.extension||'不要'}</p>${d.extensionUrl ? `<a href="${d.extensionUrl}" target="_blank" rel="noreferrer">拡張機能のページ</a>` : ''}${d.blockImage ? `<img src="${d.blockImage}" alt="MakeCodeの${d.block}" style="max-width:100%">` : ''}</details></section>`}
     <section><h3>💡 こんなの作れるかも！</h3><ul class="idea-list">${d.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></section></div>
     <p class="source-link">製品情報：<a href="${d.source}" target="_blank" rel="noreferrer">公式・商品ページを開く</a>${d.generatedImage ? '<br>画像は実物の形状・端子数・基板色を参考に制作した実写風AIイラストです。' : ''}</p>`;
+  portfolioLinks(dialogContent);
   dialog.showModal(); document.body.classList.add('modal-open');
 }
 
@@ -178,6 +193,7 @@ function updateBuilder() {
   document.querySelector('#parts-list').innerHTML = parts.map(x=>`<li>✓ ${x}</li>`).join('');
   const chosen=[s,s2,a].filter(Boolean);
   const maker=new URL('https://playa2021git.github.io/block2script-prompt-builder/');
+  if(fromPortfolio)maker.searchParams.set('via','lab');
   maker.searchParams.set('devices',chosen.map(d=>d.id).join(','));
   document.querySelector('#to-maker').href=maker.href;
   const assignments=[];
