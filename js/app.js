@@ -29,7 +29,7 @@ const trials = {
  compass:['方角・磁力','方角を表示して本体を回そう。磁石を離して試そう。'],
  pir:['デジタル入力','動いたときにピンがハイになるか確かめよう。静止した人を検出し続けるとは限りません。'],
  soil:['アナログ入力','乾いた土と湿った土でアナログレベル（約0〜100）を測ろう。含水率とは違うよ。'],
- distance:['距離取得は未確認','V3でcmを得る手順とEchoの電圧対策を先生に確認。まず仮の距離で試そう。'],
+ distance:['超音波距離センサ','5V版HC-SR04は外部5V電源・共通GND・Echoの電圧変換が必要。Echoをmicro:bitへ直結しない。 緑の旗で測定開始。「距離を測定できている」ときに「距離（cm）」を表示しよう。測定できないときの0は、近いという意味ではありません。'],
  scale:['重量センサ','Mini ScalesをGrove ShieldのI2Cへ。接続を確認し、空の容器を置いて「今の重さを0 gにする」を1回。未接続と0 gを区別しよう。'],
  led:['5×5パターン','45種類のアイコンから月を選び、表示してから消してみよう。'],
  speaker:['基板音楽','音量を下げ、120 BPMでドレミを各半拍ずつ「終わるまで」で再生。'],
@@ -79,7 +79,7 @@ const matchesFilter = (device, filter) => ({
   all: true, sensor: device.category === 'sensor', actuator: device.category === 'actuator', ai: device.category === 'ai',
   'built-in': device.builtIn, direct: device.connection.includes('直接'), grove: device.connection.includes('Grove'),
   'shield-no': !device.shield, 'shield-yes': device.shield,
-  'extension-no': device.category !== 'ai' && device.id !== 'distance',
+  'extension-no': device.category !== 'ai',
   'extension-yes': device.category === 'ai'
 }[filter]);
 
@@ -89,7 +89,7 @@ function renderFilters() {
 
 function cardBadges(d) {
   const badges = [`<span class="badge sca-${d.sca.toLowerCase()}">${d.sca === 'AI' ? '🤖 AI' : d.sca + (d.sca === 'S' ? ' センサ' : ' 動かす')}</span>`];
-  badges.push(`<span class="badge neutral">${d.category==='ai' ? '端末で判定' : d.builtIn ? '✅ micro:bit内蔵' : d.connection.includes('Grove') ? '🔌 Grove接続' : '🐊 直接接続'}</span>`);
+  badges.push(`<span class="badge neutral">${d.category==='ai' ? '端末で判定' : d.builtIn ? '✅ micro:bit内蔵' : d.id==='distance' ? '電圧変換が必要' : d.connection.includes('Grove') ? '🔌 Grove接続' : '🐊 直接接続'}</span>`);
   if (!d.builtIn && d.category !== 'ai') badges.push(`<span class="badge neutral">${d.shield ? '🔌 Shield必要' : 'Shield不要'}</span>`);
   return badges.join('');
 }
@@ -126,7 +126,7 @@ function portGraphic(d) {
   if (d.id==='vibrator') return '<div class="port-card">P14 / P15 / P16 のいずれかを確認</div>';
   if (!d.ports.length) return `<div class="port-card"><span>${d.builtIn ? '✅ つなぐ線はありません' : '🔌 Grove Shieldの表示を確認'}</span></div>`;
   const rows = d.ports.map((p,i) => `<div><b>${p}</b><span>${d.portRoles ? d.portRoles[i] : d.name}</span></div>`).join('');
-  return `<div class="port-card"><strong>おすすめポート</strong>${rows}<p>${d.portsRequired === 2 ? 'このセンサはP0とP1を両方使います。' : 'P0が使用中なら、P1やP2など空いているポートへ変更できます。'}</p></div>`;
+  return `<div class="port-card"><strong>おすすめポート</strong>${rows}<p>${d.portsRequired === 2 ? '仮想基板はTrig=P0、Echo=P1。実機ではP0～P2の別々の端子を選びます。' : 'P0が使用中なら、P1やP2など空いているポートへ変更できます。'}</p></div>`;
 }
 
 function openDevice(id) {
@@ -135,7 +135,7 @@ function openDevice(id) {
   const focusMarker = focus ? `<span class="feature-marker" style="--focus-x:${focus.x}%;--focus-y:${focus.y}%"><b></b><em>${focus.label}</em></span>` : '';
   dialogContent.innerHTML = `<div class="detail-hero"><div class="detail-visual ${d.category} ${focus ? 'feature-map' : ''}">${d.builtIn ? microbitDiagram(d.id) : d.image ? `<img src="${d.image}" alt="${d.generatedImage ? deviceImageAlt(d) : `${d.name}の実物写真`}">` : `<span aria-hidden="true">${d.icon}</span>`}<small>${d.builtIn ? '黄色く光る部分が、この機能の場所です（オリジナル模式図）' : d.generatedImage ? '実物の特徴を保った実写風AIイラスト' : d.image ? '実物写真' : '画像準備中'}</small></div><div><div class="badges">${cardBadges(d)}</div><h2 id="dialog-title">${d.name}</h2><p>${d.description}</p>${d.builtIn ? `<div class="built-in-insight"><b>${id.startsWith('radio')?'受信・送信には相手が必要です':'✅ 外部デバイスはいりません'}</b><span>${d.builtInNote || 'この機能はmicro:bit本体に内蔵されています。'}</span></div>` : ''}</div></div>
     <div class="detail-grid"><section><h3>何ができる？</h3><p>${d.description}。${d.ideas.map(x => `「${x}」`).join('、')}などに使えます。</p></section><section><h3>必要なもの</h3><div class="parts-visual">${d.parts.map((p,i) => `${i ? '<b>＋</b>' : ''}<span><i>${p.includes('micro:bit') ? '🧠' : p.includes('Shield') ? '🔌' : d.icon}</i>${linkTool(p)}</span>`).join('')}</div></section>
-    <section><h3>Shieldは？</h3><p class="big-answer">${d.shield ? '🔌 必要' : '✅ 不要'}</p><p>${d.category==='ai' ? 'AIの判定は端末側で行います。' : d.shield ? 'Grove Shieldをmicro:bitに取り付けてから使います。' : d.builtIn ? 'micro:bitの中に入っているので、そのまま使えます。' : 'micro:bit側へ直接つなぎます。'}</p></section><section><h3>どこにつなぐ？</h3>${portGraphic(d)}</section>
+    <section><h3>Shieldは？</h3><p class="big-answer">${d.shield ? '🔌 必要' : '✅ 不要'}</p><p>${d.category==='ai' ? 'AIの判定は端末側で行います。' : d.shield ? 'Grove Shieldをmicro:bitに取り付けてから使います。' : id==='distance' ? 'Echoは電圧変換回路を通してください。' : d.builtIn ? 'micro:bitの中に入っているので、そのまま使えます。' : 'micro:bit側へ直接つなぎます。'}</p></section><section><h3>どこにつなぐ？</h3>${portGraphic(d)}</section>
     <section class="first-test"><h3>V3 ｜ ${trials[id][0]}</h3><p>${trials[id][1]}</p><a href="https://playa2021git.github.io/block2script-v3/" target="_blank" rel="noopener">Block2Script V3 を開く ↗</a></section>
     <section><h3>💡 こんなの作れるかも！</h3><ul class="idea-list">${d.ideas.map(x=>`<li>${x}</li>`).join('')}</ul></section></div>
     <p class="source-link">${d.category==='ai' ? '<a href="#ai" class="ai-help">AIの使い方を見る</a>' : `製品情報：<a href="${d.source}" target="_blank" rel="noreferrer">公式・商品ページを開く</a>`}${d.generatedImage ? '<br>画像は実物の形状・端子数・基板色を参考に制作した実写風AIイラストです。' : ''}</p>`;
